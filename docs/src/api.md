@@ -114,5 +114,6 @@ AbstractTransformWorkspace
 AbstractMultiscaleTransforms.DefaultWorkspace
 AbstractMultiscaleTransforms.check_workspace
 AbstractMultiscaleTransforms.supports_streaming
+AbstractMultiscaleTransforms.preserves_real
 MultiscaleFilterBanks.ReadOnlyTaps
 ```

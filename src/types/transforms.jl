@@ -6,6 +6,9 @@
 # Supertype of the four transforms, which hold the same parameters.
 abstract type _ContourletTransform{T <: AbstractFloat} <: AbstractMultiscaleTransform end
 
+# Real filters: real data gives real coefficients.
+AbstractMultiscaleTransforms.preserves_real(::_ContourletTransform) = true
+
 # The fields of a transform at filter precision `T`, validated.
 function _contourlet_fields(::Type{T}, scales, direction_levels, lp_filters, dfb_filters) where {T <: AbstractFloat}
     scales >= 1 || throw(ArgumentError("scales must be ≥ 1, got $(scales)"))

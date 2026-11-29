@@ -1,4 +1,5 @@
-using Documenter, Contourlets, MultiscaleFilterBanks, AbstractMultiscaleTransforms
+using Documenter, DocumenterInterLinks
+using Contourlets, MultiscaleFilterBanks, AbstractMultiscaleTransforms
 
 # Doctests run in every spliced docstring, including those of the two dependencies.
 DocMeta.setdocmeta!(Contourlets, :DocTestSetup, :(using Contourlets, Random); recursive = true)
@@ -11,6 +12,16 @@ DocMeta.setdocmeta!(
     :(using AbstractMultiscaleTransforms); recursive = true
 )
 
+# Links into the manuals of the two dependencies (`@extref`).
+links = InterLinks(
+    "AbstractMultiscaleTransforms" => "https://hakkelt.github.io/AbstractMultiscaleTransforms.jl/stable/",
+    "MultiscaleFilterBanks" => "https://hakkelt.github.io/MultiscaleFilterBanks.jl/stable/",
+)
+
+# Docstrings spliced from the dependencies `@ref` names that only their own
+# manuals document; resolve those through `links`.
+fallbacks = ExternalFallbacks(; automatic = true)
+
 makedocs(;
     # Documenter finds docstrings only in the listed modules.  The two
     # dependencies are listed for the names Contourlets re-exports (`FilterPair`,
@@ -19,13 +30,19 @@ makedocs(;
     modules = [Contourlets, MultiscaleFilterBanks, AbstractMultiscaleTransforms],
     checkdocs_ignored_modules = [MultiscaleFilterBanks, AbstractMultiscaleTransforms],
     sitename = "Contourlets.jl",
-    # Docstrings spliced from the two dependencies link to their repositories.
+    # Docstrings spliced from the two dependencies link to their sources at the
+    # installed version.
     remotes = Dict(
-        pkgdir(MultiscaleFilterBanks) =>
+        pkgdir(MultiscaleFilterBanks) => (
             Documenter.Remotes.GitHub("hakkelt", "MultiscaleFilterBanks.jl"),
-        pkgdir(AbstractMultiscaleTransforms) =>
+            "v$(pkgversion(MultiscaleFilterBanks))",
+        ),
+        pkgdir(AbstractMultiscaleTransforms) => (
             Documenter.Remotes.GitHub("hakkelt", "AbstractMultiscaleTransforms.jl"),
+            "v$(pkgversion(AbstractMultiscaleTransforms))",
+        ),
     ),
+    plugins = [links, fallbacks],
     authors = "Tamás Hakkel",
     format = Documenter.HTML(;
         canonical = "https://hakkelt.github.io/Contourlets.jl",

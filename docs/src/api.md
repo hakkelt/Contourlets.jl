@@ -28,7 +28,7 @@ parabolic_levels
 ## Running a transform
 
 These functions come from
-[AbstractMultiscaleTransforms.jl](https://github.com/hakkelt/AbstractMultiscaleTransforms.jl);
+[AbstractMultiscaleTransforms.jl](@extref AbstractMultiscaleTransforms :std:doc:`index`);
 each entry gives the general contract first and the contourlet methods after
 it. Every function also accepts a workspace in place of the transform, as in
 `analyze(ws, x)` and `synthesize!(x, ws, c)`.
@@ -105,15 +105,10 @@ qfb_reconstruct!
 
 ## Interface types
 
-Types and functions of AbstractMultiscaleTransforms.jl and MultiscaleFilterBanks.jl
-that the entries above refer to.
+The abstract types of AbstractMultiscaleTransforms.jl that the transforms and
+workspaces above subtype.
 
 ```@docs
 AbstractMultiscaleTransform
 AbstractTransformWorkspace
-AbstractMultiscaleTransforms.DefaultWorkspace
-AbstractMultiscaleTransforms.check_workspace
-AbstractMultiscaleTransforms.supports_streaming
-AbstractMultiscaleTransforms.preserves_real
-MultiscaleFilterBanks.ReadOnlyTaps
 ```

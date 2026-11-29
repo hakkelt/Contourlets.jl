@@ -53,11 +53,6 @@ release; tests and docstring examples call them qualified
 (`Contourlets.conv2d_sep`).  Every public name needs a docstring and an entry in
 `docs/src/api.md` (`checkdocs = :public`).
 
-**First checkout**: `AbstractMultiscaleTransforms.jl` and `MultiscaleFilterBanks.jl`
-are expected as sibling checkouts. MTB comes in through `[sources]`; for MFB run
-`julia --project=. dev/bootstrap.jl` once, which `Pkg.develop`s it into every
-environment of the workspace.
-
 ## Commit Rules
 
 - **Commit Message Formatting**: Conventional Commits, `type(scope): subject`,

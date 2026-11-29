@@ -36,26 +36,16 @@ synthesize(t, c) ≈ img               # true
 
 ## Installation
 
-Contourlets.jl and its dependencies AbstractMultiscaleTransforms.jl and
-MultiscaleFilterBanks.jl are not registered yet. Clone the three repositories
-side by side and develop them into your environment:
-
-```bash
-git clone https://github.com/hakkelt/AbstractMultiscaleTransforms.jl AbstractMultiscaleTransforms
-git clone https://github.com/hakkelt/MultiscaleFilterBanks.jl MultiscaleFilterBanks
-git clone https://github.com/hakkelt/Contourlets.jl Contourlets
-```
+Contourlets.jl is registered in the General registry:
 
 ```julia
 using Pkg
-Pkg.develop([PackageSpec(path = "AbstractMultiscaleTransforms"),
-             PackageSpec(path = "MultiscaleFilterBanks"),
-             PackageSpec(path = "Contourlets")])
+Pkg.add("Contourlets")
 ```
 
 ## Documentation
 
-The [documentation](https://hakkelt.github.io/Contourlets.jl/dev/) has how-to
+The [documentation](https://hakkelt.github.io/Contourlets.jl/stable/) has how-to
 guides (choosing a transform, workspaces for repeated calls, denoising, threads
 and GPUs, the pyramid and filter-bank stages), a theory page with the papers the
 transforms come from, and the API reference.
@@ -73,7 +63,7 @@ and the interface of
 ## Acknowledgments
 
 The transforms are implemented from the papers that introduced them, listed on
-the [theory page](https://hakkelt.github.io/Contourlets.jl/dev/theory/). The
+the [theory page](https://hakkelt.github.io/Contourlets.jl/stable/theory/). The
 authors' MATLAB toolboxes served as black-box references for validation only;
 see [`NOTICE`](NOTICE).
 

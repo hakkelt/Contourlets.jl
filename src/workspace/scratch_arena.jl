@@ -70,16 +70,22 @@ function _with_arena(f, arena)
 end
 
 # A scratch `m×n` matrix shaped like `ref`: drawn from the active arena when its
-# stored matrix type matches `typeof(ref)`, otherwise `similar(ref, m, n)`.  The
-# type match means a host arena only ever serves host arrays and a device arena
-# only device arrays, so mixed/absent arenas fall back to `similar` safely.
+# stored matrix type matches the type of `similar(ref, m, n)`, otherwise
+# `similar(ref, m, n)`.  The type match means a host arena only ever serves host
+# arrays and a device arena only device arrays, so mixed/absent arenas fall back to
+# `similar` safely.
 _base_array_type(::Type{T}) where {T} = T
-_base_array_type(::Type{SubArray{T, N, P, I, L}}) where {T, N, P, I, L} = _base_array_type(P)
+_base_array_type(::Type{SubArray{T, N, P, I, L}}) where {T, N, P, I, L} = _matrix_type(P)
+
+# The matrix type of the storage of `P`, which may have any rank (a 2-D view of a
+# 3-D array), or `nothing` when it cannot be named from `P` alone.
+_matrix_type(::Type{P}) where {P} = P <: AbstractMatrix ? _base_array_type(P) : nothing
+_matrix_type(::Type{Array{T, N}}) where {T, N} = Matrix{T}
 
 function _scratch_like(ref::R, m::Int, n::Int) where {R <: AbstractMatrix}
     a = _active_arena()
     B = _base_array_type(R)
-    if a isa ScratchArena{B}
+    if B !== nothing && a isa ScratchArena{B}
         return _arena_take!(a, ref, m, n)
     end
     return similar(ref, m, n)

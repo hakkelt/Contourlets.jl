@@ -324,3 +324,39 @@ end
     @test Contourlets._like(zeros(4, 4), A) === A
     @test Contourlets._like(view(zeros(4, 4), 1:2, 1:2), A) === A
 end
+
+@testitem "workspaces accept a view of a higher-rank array" tags = [:ct, :nsct, :tict] begin
+    x3 = randn(32, 32, 3)
+    v = view(x3, :, :, 2)
+    for t in (CT(scales = 2, direction_levels = [2, 1]), NSCT(scales = 2, direction_levels = [2, 1]), TICT(scales = 2, direction_levels = [2, 1]), STICT(scales = 2, direction_levels = [2, 1]))
+        ws = make_workspace(t, v)
+        c = analyze(t, v; workspace = ws)
+        @test c ≈ analyze(t, copy(v))
+        @test synthesize(t, c; workspace = ws) ≈ v
+    end
+end
+
+@testitem "workspaces accept views whose storage is not an Array" tags = [:ct, :nsct, :tict] begin
+    x3 = randn(32, 32, 3)
+    # `view` of a view and of a reshaped `Array` collapse onto the root `Array`;
+    # a permuted wrapper keeps its own type as the parent.
+    p3 = PermutedDimsArray(x3, (2, 1, 3))
+    p2 = PermutedDimsArray(x3[:, :, 2], (2, 1))
+    inputs = (
+        view(p3, :, :, 2),          # 3-D parent that is not an Array
+        view(p2, 1:24, 1:24),       # matrix-typed parent that is not an Array
+    )
+    # The arena type of a view is the matrix type of its parent's storage, or
+    # `nothing` when the parent type does not name one.  The types are read from a
+    # `Ref` so that the calls run instead of being folded at compile time.
+    arena_type(v) = Contourlets._base_array_type(Ref{Any}(typeof(v))[])
+    @test arena_type(inputs[1]) === nothing
+    @test arena_type(inputs[2]) === typeof(p2)
+    @test arena_type(view(x3, :, :, 2)) === Matrix{Float64}
+    for v in inputs, t in (CT(scales = 2, direction_levels = [2, 1]), NSCT(scales = 2, direction_levels = [2, 1]), TICT(scales = 2, direction_levels = [2, 1]), STICT(scales = 2, direction_levels = [2, 1]))
+        ws = make_workspace(t, v)
+        c = analyze(t, v; workspace = ws)
+        @test c ≈ analyze(t, copy(v))
+        @test synthesize(t, c; workspace = ws) ≈ v
+    end
+end
